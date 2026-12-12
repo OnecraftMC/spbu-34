@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://bxv7dfykg18gw"]
+
+[ext_resource type="Script" uid="uid://fwg026p7m8tj" path="res://scripts/player.gd" id="1_player"]
+[ext_resource type="Script" uid="uid://dm7yygc5x0xdw" path="res://scripts/flashlight.gd" id="2_flashlight"]
+[ext_resource type="AudioStream" uid="uid://mih7npkv6gwc" path="res://assets/400 Sounds Pack/Footsteps/foley_footstep_vinyl_2.wav" id="3_footstep"]
+[ext_resource type="AudioStream" uid="uid://bnow4xj4vt60b" path="res://assets/400 Sounds Pack/Materials/wood_small_hollow.wav" id="4_toggle"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_body"]
+radius = 0.35
+height = 1.8
+
+[node name="Player" type="CharacterBody3D" unique_id=596248131 groups=["player"]]
+floor_snap_length = 0.35
+script = ExtResource("1_player")
+
+[node name="Collision" type="CollisionShape3D" parent="." unique_id=810392115]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("CapsuleShape3D_body")
+
+[node name="Head" type="Node3D" parent="." unique_id=1432570085]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.62, 0)
+
+[node name="Camera3D" type="Camera3D" parent="Head" unique_id=1110308039]
+current = true
+far = 150.0
+
+[node name="Flashlight" type="SpotLight3D" parent="Head/Camera3D" unique_id=754604557]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.14, -0.16, 0)
+light_color = Color(1, 0.960784, 0.878431, 1)
+light_energy = 0.0
+shadow_enabled = true
+spot_range = 26.0
+spot_angle = 24.0
+script = ExtResource("2_flashlight")
+
+[node name="ToggleAudio" type="AudioStreamPlayer" parent="Head/Camera3D/Flashlight"]
+stream = ExtResource("4_toggle")
+volume_db = -8.0
+bus = &"SFX"
+
+[node name="FootstepAudio" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("3_footstep")
+volume_db = -12.0
+bus = &"SFX"

@@ -1,0 +1,15 @@
+# Godot import cache
+.godot/
+
+# OhMyGame build & local state
+.ohmygame/local/
+.ohmygame/build/
+.ohmygame/media/
+
+# Archives / large raw assets kept outside the project
+*.zip
+
+# OS / editor junk
+*.tmp
+Thumbs.db
+desktop.ini

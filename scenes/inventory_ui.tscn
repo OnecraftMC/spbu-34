@@ -1,0 +1,737 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/inventory_ui.gd" id="1_inventory"]
+[ext_resource type="Theme" path="res://ui/theme.tres" id="2_theme"]
+
+[sub_resource type="StyleBoxFlat" id="badge"]
+content_margin_left = 5.0
+content_margin_top = 2.0
+content_margin_right = 5.0
+content_margin_bottom = 2.0
+bg_color = Color(0.0588235, 0.0627451, 0.0705882, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.478431, 0.4, 0.235294, 1)
+
+[sub_resource type="StyleBoxFlat" id="drop_normal"]
+content_margin_left = 4.0
+content_margin_top = 2.0
+content_margin_right = 4.0
+content_margin_bottom = 2.0
+bg_color = Color(0.34902, 0.054902, 0.0431373, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.6, 0.145098, 0.121569, 1)
+
+[sub_resource type="StyleBoxFlat" id="drop_hover"]
+content_margin_left = 4.0
+content_margin_top = 2.0
+content_margin_right = 4.0
+content_margin_bottom = 2.0
+bg_color = Color(0.47451, 0.0784314, 0.0627451, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.760784, 0.196078, 0.172549, 1)
+
+[node name="InventoryUI" type="CanvasLayer"]
+process_mode = 3
+layer = 5
+visible = false
+script = ExtResource("1_inventory")
+
+[node name="Root" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("2_theme")
+
+[node name="Dim" type="ColorRect" parent="Root"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.00784314, 0.0117647, 0.0156863, 0.86)
+
+[node name="Panel" type="PanelContainer" parent="Root"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 4.0
+offset_top = 4.0
+offset_right = -4.0
+offset_bottom = -4.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Margin" type="MarginContainer" parent="Root/Panel"]
+layout_mode = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 4
+
+[node name="VBox" type="VBoxContainer" parent="Root/Panel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 3
+
+[node name="Header" type="HBoxContainer" parent="Root/Panel/Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="TitleBlock" type="VBoxContainer" parent="Root/Panel/Margin/VBox/Header"]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="Code" type="Label" parent="Root/Panel/Margin/VBox/Header/TitleBlock"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.6, 0.537255, 0.419608, 1)
+theme_override_font_sizes/font_size = 6
+text = "RANSEL TAKTIS // MK-II"
+
+[node name="Title" type="Label" parent="Root/Panel/Margin/VBox/Header/TitleBlock"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.921569, 0.882353, 0.784314, 1)
+theme_override_font_sizes/font_size = 9
+text = "INVENTARIS RANSEL"
+
+[node name="Spacer" type="Control" parent="Root/Panel/Margin/VBox/Header"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="SlotBadge" type="PanelContainer" parent="Root/Panel/Margin/VBox/Header"]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_styles/panel = SubResource("badge")
+
+[node name="Capacity" type="Label" parent="Root/Panel/Margin/VBox/Header/SlotBadge"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.854902, 0.72549, 0.352941, 1)
+theme_override_font_sizes/font_size = 5
+text = "SLOT 00 / 30"
+
+[node name="Spacer2" type="Control" parent="Root/Panel/Margin/VBox/Header"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="CloseHint" type="Label" parent="Root/Panel/Margin/VBox/Header"]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_colors/font_color = Color(0.6, 0.568627, 0.482353, 1)
+theme_override_font_sizes/font_size = 5
+text = "[TAB] TUTUP"
+
+[node name="Sep" type="HSeparator" parent="Root/Panel/Margin/VBox"]
+layout_mode = 2
+
+[node name="Body" type="HBoxContainer" parent="Root/Panel/Margin/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 4
+
+[node name="Left" type="VBoxContainer" parent="Root/Panel/Margin/VBox/Body"]
+custom_minimum_size = Vector2(60, 0)
+layout_mode = 2
+theme_override_constants/separation = 3
+
+[node name="PocketPanel" type="PanelContainer" parent="Root/Panel/Margin/VBox/Body/Left"]
+layout_mode = 2
+
+[node name="Margin" type="MarginContainer" parent="Root/Panel/Margin/VBox/Body/Left/PocketPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 3
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 3
+
+[node name="VBox" type="VBoxContainer" parent="Root/Panel/Margin/VBox/Body/Left/PocketPanel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="PocketTitle" type="Label" parent="Root/Panel/Margin/VBox/Body/Left/PocketPanel/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.509804, 0.486275, 0.415686, 1)
+theme_override_font_sizes/font_size = 6
+text = "KANTONG RANSEL"
+
+[node name="Sep" type="HSeparator" parent="Root/Panel/Margin/VBox/Body/Left/PocketPanel/Margin/VBox"]
+layout_mode = 2
+
+[node name="MainRow" type="HBoxContainer" parent="Root/Panel/Margin/VBox/Body/Left/PocketPanel/Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 3
+
+[node name="Marker" type="ColorRect" parent="Root/Panel/Margin/VBox/Body/Left/PocketPanel/Margin/VBox/MainRow"]
+custom_minimum_size = Vector2(2, 7)
+layout_mode = 2
+size_flags_vertical = 4
+color = Color(0.854902, 0.72549, 0.352941, 1)
+
+[node name="Name" type="Label" parent="Root/Panel/Margin/VBox/Body/Left/PocketPanel/Margin/VBox/MainRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.94902, 0.905882, 0.788235, 1)
+theme_override_font_sizes/font_size = 5
+text = "UTAMA"
+
+[node name="MainCount" type="Label" parent="Root/Panel/Margin/VBox/Body/Left/PocketPanel/Margin/VBox/MainRow"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.854902, 0.72549, 0.352941, 1)
+theme_override_font_sizes/font_size = 5
+text = "00"
+
+[node name="MapRow" type="HBoxContainer" parent="Root/Panel/Margin/VBox/Body/Left/PocketPanel/Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 3
+
+[node name="Marker" type="ColorRect" parent="Root/Panel/Margin/VBox/Body/Left/PocketPanel/Margin/VBox/MapRow"]
+custom_minimum_size = Vector2(2, 7)
+layout_mode = 2
+size_flags_vertical = 4
+color = Color(0.243137, 0.231373, 0.192157, 1)
+
+[node name="Name" type="Label" parent="Root/Panel/Margin/VBox/Body/Left/PocketPanel/Margin/VBox/MapRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.6, 0.537255, 0.419608, 1)
+theme_override_font_sizes/font_size = 5
+text = "PETA"
+
+[node name="MapCount" type="Label" parent="Root/Panel/Margin/VBox/Body/Left/PocketPanel/Margin/VBox/MapRow"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.6, 0.537255, 0.419608, 1)
+theme_override_font_sizes/font_size = 5
+text = "00"
+
+[node name="NoteRow" type="HBoxContainer" parent="Root/Panel/Margin/VBox/Body/Left/PocketPanel/Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 3
+
+[node name="Marker" type="ColorRect" parent="Root/Panel/Margin/VBox/Body/Left/PocketPanel/Margin/VBox/NoteRow"]
+custom_minimum_size = Vector2(2, 7)
+layout_mode = 2
+size_flags_vertical = 4
+color = Color(0.243137, 0.231373, 0.192157, 1)
+
+[node name="Name" type="Label" parent="Root/Panel/Margin/VBox/Body/Left/PocketPanel/Margin/VBox/NoteRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.6, 0.537255, 0.419608, 1)
+theme_override_font_sizes/font_size = 5
+text = "CATATAN"
+
+[node name="NoteCount" type="Label" parent="Root/Panel/Margin/VBox/Body/Left/PocketPanel/Margin/VBox/NoteRow"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.6, 0.537255, 0.419608, 1)
+theme_override_font_sizes/font_size = 5
+text = "00"
+
+[node name="SidePanel" type="PanelContainer" parent="Root/Panel/Margin/VBox/Body/Left"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Margin" type="MarginContainer" parent="Root/Panel/Margin/VBox/Body/Left/SidePanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 3
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 3
+
+[node name="VBox" type="VBoxContainer" parent="Root/Panel/Margin/VBox/Body/Left/SidePanel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="SideTitle" type="Label" parent="Root/Panel/Margin/VBox/Body/Left/SidePanel/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.509804, 0.486275, 0.415686, 1)
+theme_override_font_sizes/font_size = 6
+text = "KANTONG SAMPING"
+
+[node name="Sep" type="HSeparator" parent="Root/Panel/Margin/VBox/Body/Left/SidePanel/Margin/VBox"]
+layout_mode = 2
+
+[node name="Row" type="HBoxContainer" parent="Root/Panel/Margin/VBox/Body/Left/SidePanel/Margin/VBox"]
+layout_mode = 2
+
+[node name="Name" type="Label" parent="Root/Panel/Margin/VBox/Body/Left/SidePanel/Margin/VBox/Row"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.741176, 0.721569, 0.65098, 1)
+theme_override_font_sizes/font_size = 5
+text = "SENTER"
+
+[node name="BatteryValue" type="Label" parent="Root/Panel/Margin/VBox/Body/Left/SidePanel/Margin/VBox/Row"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.854902, 0.72549, 0.352941, 1)
+theme_override_font_sizes/font_size = 5
+text = "100%"
+
+[node name="BatteryBar" type="ProgressBar" parent="Root/Panel/Margin/VBox/Body/Left/SidePanel/Margin/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 5)
+layout_mode = 2
+value = 100.0
+show_percentage = false
+
+[node name="Center" type="VBoxContainer" parent="Root/Panel/Margin/VBox/Body"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 2
+
+[node name="Compartment" type="PanelContainer" parent="Root/Panel/Margin/VBox/Body/Center"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Margin" type="MarginContainer" parent="Root/Panel/Margin/VBox/Body/Center/Compartment"]
+layout_mode = 2
+theme_override_constants/margin_left = 3
+theme_override_constants/margin_top = 3
+theme_override_constants/margin_right = 3
+theme_override_constants/margin_bottom = 3
+
+[node name="VBox" type="VBoxContainer" parent="Root/Panel/Margin/VBox/Body/Center/Compartment/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="HeaderRow" type="HBoxContainer" parent="Root/Panel/Margin/VBox/Body/Center/Compartment/Margin/VBox"]
+layout_mode = 2
+
+[node name="CompTitle" type="Label" parent="Root/Panel/Margin/VBox/Body/Center/Compartment/Margin/VBox/HeaderRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.921569, 0.882353, 0.784314, 1)
+theme_override_font_sizes/font_size = 6
+text = "KOMPARTEMEN UTAMA (6x5)"
+
+[node name="Spacer" type="Control" parent="Root/Panel/Margin/VBox/Body/Center/Compartment/Margin/VBox/HeaderRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="CompSub" type="Label" parent="Root/Panel/Margin/VBox/Body/Center/Compartment/Margin/VBox/HeaderRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.509804, 0.486275, 0.415686, 1)
+theme_override_font_sizes/font_size = 6
+text = "LAPISAN NILON"
+
+[node name="Sep" type="HSeparator" parent="Root/Panel/Margin/VBox/Body/Center/Compartment/Margin/VBox"]
+layout_mode = 2
+
+[node name="Grid" type="GridContainer" parent="Root/Panel/Margin/VBox/Body/Center/Compartment/Margin/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/h_separation = 2
+theme_override_constants/v_separation = 2
+columns = 6
+
+[node name="Right" type="VBoxContainer" parent="Root/Panel/Margin/VBox/Body"]
+custom_minimum_size = Vector2(94, 0)
+layout_mode = 2
+theme_override_constants/separation = 3
+
+[node name="LabelPanel" type="PanelContainer" parent="Root/Panel/Margin/VBox/Body/Right"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Margin" type="MarginContainer" parent="Root/Panel/Margin/VBox/Body/Right/LabelPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 3
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 3
+
+[node name="VBox" type="VBoxContainer" parent="Root/Panel/Margin/VBox/Body/Right/LabelPanel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="HeaderRow" type="HBoxContainer" parent="Root/Panel/Margin/VBox/Body/Right/LabelPanel/Margin/VBox"]
+layout_mode = 2
+
+[node name="LabelTitle" type="Label" parent="Root/Panel/Margin/VBox/Body/Right/LabelPanel/Margin/VBox/HeaderRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.921569, 0.882353, 0.784314, 1)
+theme_override_font_sizes/font_size = 6
+text = "LABEL BARANG"
+
+[node name="Spacer" type="Control" parent="Root/Panel/Margin/VBox/Body/Right/LabelPanel/Margin/VBox/HeaderRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="Circle" type="Label" parent="Root/Panel/Margin/VBox/Body/Right/LabelPanel/Margin/VBox/HeaderRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.509804, 0.486275, 0.415686, 1)
+theme_override_font_sizes/font_size = 5
+text = "o"
+
+[node name="Sep" type="HSeparator" parent="Root/Panel/Margin/VBox/Body/Right/LabelPanel/Margin/VBox"]
+layout_mode = 2
+
+[node name="Top" type="HBoxContainer" parent="Root/Panel/Margin/VBox/Body/Right/LabelPanel/Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 3
+
+[node name="Thumb" type="PanelContainer" parent="Root/Panel/Margin/VBox/Body/Right/LabelPanel/Margin/VBox/Top"]
+custom_minimum_size = Vector2(28, 28)
+layout_mode = 2
+
+[node name="ItemIcon" type="TextureRect" parent="Root/Panel/Margin/VBox/Body/Right/LabelPanel/Margin/VBox/Top/Thumb"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+texture_filter = 0
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Info" type="VBoxContainer" parent="Root/Panel/Margin/VBox/Body/Right/LabelPanel/Margin/VBox/Top"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 1
+
+[node name="TypeBadge" type="PanelContainer" parent="Root/Panel/Margin/VBox/Body/Right/LabelPanel/Margin/VBox/Top/Info"]
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_styles/panel = SubResource("badge")
+
+[node name="ItemType" type="Label" parent="Root/Panel/Margin/VBox/Body/Right/LabelPanel/Margin/VBox/Top/Info/TypeBadge"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.729412, 0.611765, 0.345098, 1)
+theme_override_font_sizes/font_size = 6
+text = "SLOT KOSONG"
+
+[node name="ItemName" type="Label" parent="Root/Panel/Margin/VBox/Body/Right/LabelPanel/Margin/VBox/Top/Info"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.94902, 0.905882, 0.788235, 1)
+theme_override_font_sizes/font_size = 7
+text = "—"
+autowrap_mode = 3
+
+[node name="ItemQty" type="Label" parent="Root/Panel/Margin/VBox/Body/Right/LabelPanel/Margin/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.854902, 0.72549, 0.352941, 1)
+theme_override_font_sizes/font_size = 5
+
+[node name="Sep2" type="HSeparator" parent="Root/Panel/Margin/VBox/Body/Right/LabelPanel/Margin/VBox"]
+layout_mode = 2
+
+[node name="ItemDesc" type="Label" parent="Root/Panel/Margin/VBox/Body/Right/LabelPanel/Margin/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0.741176, 0.721569, 0.65098, 1)
+theme_override_font_sizes/font_size = 5
+text = "Tidak ada apa pun di sini."
+autowrap_mode = 3
+
+[node name="InspectBtn" type="Button" parent="Root/Panel/Margin/VBox/Body/Right/LabelPanel/Margin/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 13)
+layout_mode = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 6
+text = "PERIKSA"
+
+[node name="UseBtn" type="Button" parent="Root/Panel/Margin/VBox/Body/Right/LabelPanel/Margin/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 13)
+layout_mode = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 6
+text = "GUNAKAN"
+
+[node name="ReadBtn" type="Button" parent="Root/Panel/Margin/VBox/Body/Right/LabelPanel/Margin/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 13)
+layout_mode = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 6
+text = "BACA"
+
+[node name="DropBtn" type="Button" parent="Root/Panel/Margin/VBox/Body/Right/LabelPanel/Margin/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 13)
+layout_mode = 2
+focus_mode = 0
+theme_override_colors/font_color = Color(0.980392, 0.784314, 0.756863, 1)
+theme_override_colors/font_hover_color = Color(1, 0.898039, 0.882353, 1)
+theme_override_font_sizes/font_size = 6
+theme_override_styles/normal = SubResource("drop_normal")
+theme_override_styles/hover = SubResource("drop_hover")
+text = "BUANG"
+
+[node name="Sep2" type="HSeparator" parent="Root/Panel/Margin/VBox"]
+layout_mode = 2
+
+[node name="Footer" type="HBoxContainer" parent="Root/Panel/Margin/VBox"]
+layout_mode = 2
+
+[node name="HintLeft" type="Label" parent="Root/Panel/Margin/VBox/Footer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.6, 0.568627, 0.482353, 1)
+theme_override_font_sizes/font_size = 5
+text = "[WASD / ARAH] PILIH SLOT    [ENTER] AKSI"
+
+[node name="HintRight" type="Label" parent="Root/Panel/Margin/VBox/Footer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.6, 0.568627, 0.482353, 1)
+theme_override_font_sizes/font_size = 5
+text = "[TAB] TUTUP RANSEL"
+
+[node name="InspectPanel" type="PanelContainer" parent="Root"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 6.0
+offset_top = 6.0
+offset_right = -6.0
+offset_bottom = -6.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Margin" type="MarginContainer" parent="Root/InspectPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
+
+[node name="VBox" type="VBoxContainer" parent="Root/InspectPanel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 3
+
+[node name="Header" type="HBoxContainer" parent="Root/InspectPanel/Margin/VBox"]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="Root/InspectPanel/Margin/VBox/Header"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.921569, 0.882353, 0.784314, 1)
+theme_override_font_sizes/font_size = 10
+text = "PERIKSA"
+
+[node name="Spacer" type="Control" parent="Root/InspectPanel/Margin/VBox/Header"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="CloseHint" type="Label" parent="Root/InspectPanel/Margin/VBox/Header"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.509804, 0.486275, 0.415686, 1)
+theme_override_font_sizes/font_size = 5
+text = "ESC KEMBALI"
+
+[node name="Sep" type="HSeparator" parent="Root/InspectPanel/Margin/VBox"]
+layout_mode = 2
+
+[node name="Body" type="HBoxContainer" parent="Root/InspectPanel/Margin/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 6
+
+[node name="ViewFrame" type="PanelContainer" parent="Root/InspectPanel/Margin/VBox/Body"]
+custom_minimum_size = Vector2(140, 112)
+layout_mode = 2
+
+[node name="InspectView" type="TextureRect" parent="Root/InspectPanel/Margin/VBox/Body/ViewFrame"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 0
+texture_filter = 0
+expand_mode = 1
+stretch_mode = 5
+
+[node name="InspectViewport" type="SubViewport" parent="Root/InspectPanel/Margin/VBox/Body/ViewFrame"]
+unique_name_in_owner = true
+own_world_3d = true
+size = Vector2i(136, 108)
+render_target_update_mode = 2
+
+[node name="Info" type="VBoxContainer" parent="Root/InspectPanel/Margin/VBox/Body"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 2
+
+[node name="InspectName" type="Label" parent="Root/InspectPanel/Margin/VBox/Body/Info"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.94902, 0.905882, 0.788235, 1)
+theme_override_font_sizes/font_size = 9
+text = "—"
+autowrap_mode = 3
+
+[node name="InspectType" type="Label" parent="Root/InspectPanel/Margin/VBox/Body/Info"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.6, 0.537255, 0.419608, 1)
+theme_override_font_sizes/font_size = 5
+text = "BARANG"
+
+[node name="InspectDesc" type="Label" parent="Root/InspectPanel/Margin/VBox/Body/Info"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0.741176, 0.721569, 0.65098, 1)
+theme_override_font_sizes/font_size = 6
+text = ""
+autowrap_mode = 3
+
+[node name="InspectReadBtn" type="Button" parent="Root/InspectPanel/Margin/VBox/Body/Info"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 14)
+layout_mode = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 7
+text = "BACA CATATAN"
+
+[node name="Spacer" type="Control" parent="Root/InspectPanel/Margin/VBox/Body/Info"]
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+
+[node name="ViewHint" type="Label" parent="Root/InspectPanel/Margin/VBox/Body/Info"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.509804, 0.486275, 0.415686, 1)
+theme_override_font_sizes/font_size = 5
+text = "DRAG: PUTAR
+SCROLL: ZOOM
+R: RESET"
+
+[node name="InspectBackBtn" type="Button" parent="Root/InspectPanel/Margin/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 16)
+layout_mode = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 7
+text = "KEMBALI"
+
+[node name="NotePanel" type="PanelContainer" parent="Root"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 10.0
+offset_top = 10.0
+offset_right = -10.0
+offset_bottom = -10.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Margin" type="MarginContainer" parent="Root/NotePanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 6
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 6
+theme_override_constants/margin_bottom = 6
+
+[node name="VBox" type="VBoxContainer" parent="Root/NotePanel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 3
+
+[node name="Header" type="HBoxContainer" parent="Root/NotePanel/Margin/VBox"]
+layout_mode = 2
+
+[node name="NoteTitle" type="Label" parent="Root/NotePanel/Margin/VBox/Header"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.921569, 0.882353, 0.784314, 1)
+theme_override_font_sizes/font_size = 9
+text = "CATATAN"
+
+[node name="Spacer" type="Control" parent="Root/NotePanel/Margin/VBox/Header"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="NotePage" type="Label" parent="Root/NotePanel/Margin/VBox/Header"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.6, 0.537255, 0.419608, 1)
+theme_override_font_sizes/font_size = 6
+text = "1/1"
+
+[node name="Sep" type="HSeparator" parent="Root/NotePanel/Margin/VBox"]
+layout_mode = 2
+
+[node name="Paper" type="PanelContainer" parent="Root/NotePanel/Margin/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Margin" type="MarginContainer" parent="Root/NotePanel/Margin/VBox/Paper"]
+layout_mode = 2
+theme_override_constants/margin_left = 7
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 7
+theme_override_constants/margin_bottom = 6
+
+[node name="NoteBody" type="Label" parent="Root/NotePanel/Margin/VBox/Paper/Margin"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 7
+text = ""
+autowrap_mode = 3
+
+[node name="Footer" type="HBoxContainer" parent="Root/NotePanel/Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="NotePrev" type="Button" parent="Root/NotePanel/Margin/VBox/Footer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(22, 16)
+layout_mode = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 7
+text = "<"
+
+[node name="Spacer" type="Control" parent="Root/NotePanel/Margin/VBox/Footer"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="NoteHint" type="Label" parent="Root/NotePanel/Margin/VBox/Footer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.509804, 0.486275, 0.415686, 1)
+theme_override_font_sizes/font_size = 5
+text = "A/D HALAMAN · ESC TUTUP"
+
+[node name="Spacer2" type="Control" parent="Root/NotePanel/Margin/VBox/Footer"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="NoteNext" type="Button" parent="Root/NotePanel/Margin/VBox/Footer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(22, 16)
+layout_mode = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 7
+text = ">"

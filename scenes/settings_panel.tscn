@@ -1,0 +1,480 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/settings_panel.gd" id="1_settings"]
+[ext_resource type="Theme" path="res://ui/theme.tres" id="2_theme"]
+
+[node name="SettingsPanel" type="Control"]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_theme")
+script = ExtResource("1_settings")
+
+[node name="Dim" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.0156863, 0.0196078, 0.027451, 0.92)
+
+[node name="Center" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+
+[node name="Panel" type="PanelContainer" parent="Center"]
+layout_mode = 2
+
+[node name="Margin" type="MarginContainer" parent="Center/Panel"]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 6
+
+[node name="VBox" type="VBoxContainer" parent="Center/Panel/Margin"]
+custom_minimum_size = Vector2(288, 0)
+layout_mode = 2
+theme_override_constants/separation = 3
+
+[node name="Title" type="Label" parent="Center/Panel/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.901961, 0.878431, 0.827451, 1)
+theme_override_font_sizes/font_size = 10
+text = "PENGATURAN"
+
+[node name="Separator" type="HSeparator" parent="Center/Panel/Margin/VBox"]
+layout_mode = 2
+
+[node name="Columns" type="HBoxContainer" parent="Center/Panel/Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="GraphicsCol" type="VBoxContainer" parent="Center/Panel/Margin/VBox/Columns"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 4
+
+[node name="Header" type="Label" parent="Center/Panel/Margin/VBox/Columns/GraphicsCol"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.639216, 0.235294, 0.2, 1)
+theme_override_font_sizes/font_size = 6
+text = "GRAFIK"
+
+[node name="Grid" type="GridContainer" parent="Center/Panel/Margin/VBox/Columns/GraphicsCol"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/h_separation = 5
+theme_override_constants/v_separation = 3
+columns = 2
+
+[node name="PresetLabel" type="Label" parent="Center/Panel/Margin/VBox/Columns/GraphicsCol/Grid"]
+custom_minimum_size = Vector2(64, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 6
+text = "Kualitas Grafis"
+vertical_alignment = 1
+
+[node name="PresetOption" type="OptionButton" parent="Center/Panel/Margin/VBox/Columns/GraphicsCol/Grid"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 12)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="ShadowLabel" type="Label" parent="Center/Panel/Margin/VBox/Columns/GraphicsCol/Grid"]
+custom_minimum_size = Vector2(64, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 6
+text = "Bayangan"
+vertical_alignment = 1
+
+[node name="ShadowOption" type="OptionButton" parent="Center/Panel/Margin/VBox/Columns/GraphicsCol/Grid"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 12)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="DetailLabel" type="Label" parent="Center/Panel/Margin/VBox/Columns/GraphicsCol/Grid"]
+custom_minimum_size = Vector2(64, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 6
+text = "Detail Objek"
+vertical_alignment = 1
+
+[node name="DetailOption" type="OptionButton" parent="Center/Panel/Margin/VBox/Columns/GraphicsCol/Grid"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 12)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="DistanceLabel" type="Label" parent="Center/Panel/Margin/VBox/Columns/GraphicsCol/Grid"]
+custom_minimum_size = Vector2(64, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 6
+text = "Jarak Render"
+vertical_alignment = 1
+
+[node name="DistanceOption" type="OptionButton" parent="Center/Panel/Margin/VBox/Columns/GraphicsCol/Grid"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 12)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Divider" type="VSeparator" parent="Center/Panel/Margin/VBox/Columns"]
+layout_mode = 2
+
+[node name="RightCol" type="VBoxContainer" parent="Center/Panel/Margin/VBox/Columns"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 4
+
+[node name="AudioHeader" type="Label" parent="Center/Panel/Margin/VBox/Columns/RightCol"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.639216, 0.235294, 0.2, 1)
+theme_override_font_sizes/font_size = 6
+text = "SUARA"
+
+[node name="AudioGrid" type="GridContainer" parent="Center/Panel/Margin/VBox/Columns/RightCol"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/h_separation = 5
+theme_override_constants/v_separation = 3
+columns = 2
+
+[node name="MasterLabel" type="Label" parent="Center/Panel/Margin/VBox/Columns/RightCol/AudioGrid"]
+custom_minimum_size = Vector2(52, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 6
+text = "Volume Master"
+vertical_alignment = 1
+
+[node name="MasterRow" type="HBoxContainer" parent="Center/Panel/Margin/VBox/Columns/RightCol/AudioGrid"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 4
+
+[node name="MasterSlider" type="HSlider" parent="Center/Panel/Margin/VBox/Columns/RightCol/AudioGrid/MasterRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 9)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+max_value = 1.0
+step = 0.01
+value = 0.8
+
+[node name="MasterValue" type="Label" parent="Center/Panel/Margin/VBox/Columns/RightCol/AudioGrid/MasterRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(16, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 6
+text = "80%"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="MusicLabel" type="Label" parent="Center/Panel/Margin/VBox/Columns/RightCol/AudioGrid"]
+custom_minimum_size = Vector2(52, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 6
+text = "Musik"
+vertical_alignment = 1
+
+[node name="MusicRow" type="HBoxContainer" parent="Center/Panel/Margin/VBox/Columns/RightCol/AudioGrid"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 4
+
+[node name="MusicSlider" type="HSlider" parent="Center/Panel/Margin/VBox/Columns/RightCol/AudioGrid/MusicRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 9)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+max_value = 1.0
+step = 0.01
+value = 0.7
+
+[node name="MusicValue" type="Label" parent="Center/Panel/Margin/VBox/Columns/RightCol/AudioGrid/MusicRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(16, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 6
+text = "70%"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="SfxLabel" type="Label" parent="Center/Panel/Margin/VBox/Columns/RightCol/AudioGrid"]
+custom_minimum_size = Vector2(52, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 6
+text = "Efek Suara"
+vertical_alignment = 1
+
+[node name="SfxRow" type="HBoxContainer" parent="Center/Panel/Margin/VBox/Columns/RightCol/AudioGrid"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 4
+
+[node name="SfxSlider" type="HSlider" parent="Center/Panel/Margin/VBox/Columns/RightCol/AudioGrid/SfxRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 9)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+max_value = 1.0
+step = 0.01
+value = 0.8
+
+[node name="SfxValue" type="Label" parent="Center/Panel/Margin/VBox/Columns/RightCol/AudioGrid/SfxRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(16, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 6
+text = "80%"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Gap" type="Control" parent="Center/Panel/Margin/VBox/Columns/RightCol"]
+custom_minimum_size = Vector2(0, 2)
+layout_mode = 2
+
+[node name="ControlHeader" type="Label" parent="Center/Panel/Margin/VBox/Columns/RightCol"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.639216, 0.235294, 0.2, 1)
+theme_override_font_sizes/font_size = 6
+text = "KONTROL"
+
+[node name="ControlGrid" type="GridContainer" parent="Center/Panel/Margin/VBox/Columns/RightCol"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/h_separation = 5
+theme_override_constants/v_separation = 3
+columns = 2
+
+[node name="SensLabel" type="Label" parent="Center/Panel/Margin/VBox/Columns/RightCol/ControlGrid"]
+custom_minimum_size = Vector2(52, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 6
+text = "Sensitivitas"
+vertical_alignment = 1
+
+[node name="SensRow" type="HBoxContainer" parent="Center/Panel/Margin/VBox/Columns/RightCol/ControlGrid"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 4
+
+[node name="SensitivitySlider" type="HSlider" parent="Center/Panel/Margin/VBox/Columns/RightCol/ControlGrid/SensRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 9)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+min_value = 0.2
+max_value = 2.0
+step = 0.05
+value = 1.0
+
+[node name="SensitivityValue" type="Label" parent="Center/Panel/Margin/VBox/Columns/RightCol/ControlGrid/SensRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(16, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 6
+text = "1.00x"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="FullscreenLabel" type="Label" parent="Center/Panel/Margin/VBox/Columns/RightCol/ControlGrid"]
+custom_minimum_size = Vector2(52, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 6
+text = "Layar Penuh"
+vertical_alignment = 1
+
+[node name="FullscreenCheck" type="CheckButton" parent="Center/Panel/Margin/VBox/Columns/RightCol/ControlGrid"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 10)
+layout_mode = 2
+size_flags_horizontal = 0
+text = "Aktifkan"
+
+[node name="Spacer" type="Control" parent="Center/Panel/Margin/VBox"]
+custom_minimum_size = Vector2(0, 2)
+layout_mode = 2
+
+[node name="ExtraColumns" type="HBoxContainer" parent="Center/Panel/Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="AccessCol" type="VBoxContainer" parent="Center/Panel/Margin/VBox/ExtraColumns"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 4
+
+[node name="AccessHeader" type="Label" parent="Center/Panel/Margin/VBox/ExtraColumns/AccessCol"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.639216, 0.235294, 0.2, 1)
+theme_override_font_sizes/font_size = 6
+text = "AKSESIBILITAS"
+
+[node name="AccessGrid" type="GridContainer" parent="Center/Panel/Margin/VBox/ExtraColumns/AccessCol"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/h_separation = 5
+theme_override_constants/v_separation = 3
+columns = 2
+
+[node name="BrightnessLabel" type="Label" parent="Center/Panel/Margin/VBox/ExtraColumns/AccessCol/AccessGrid"]
+custom_minimum_size = Vector2(52, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 6
+text = "Kecerahan"
+vertical_alignment = 1
+
+[node name="BrightnessRow" type="HBoxContainer" parent="Center/Panel/Margin/VBox/ExtraColumns/AccessCol/AccessGrid"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 4
+
+[node name="BrightnessSlider" type="HSlider" parent="Center/Panel/Margin/VBox/ExtraColumns/AccessCol/AccessGrid/BrightnessRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 9)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+min_value = 0.6
+max_value = 1.6
+step = 0.05
+value = 1.0
+
+[node name="BrightnessValue" type="Label" parent="Center/Panel/Margin/VBox/ExtraColumns/AccessCol/AccessGrid/BrightnessRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(16, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 6
+text = "100%"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="FovLabel" type="Label" parent="Center/Panel/Margin/VBox/ExtraColumns/AccessCol/AccessGrid"]
+custom_minimum_size = Vector2(52, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 6
+text = "Bidang Pandang"
+vertical_alignment = 1
+
+[node name="FovRow" type="HBoxContainer" parent="Center/Panel/Margin/VBox/ExtraColumns/AccessCol/AccessGrid"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 4
+
+[node name="FovSlider" type="HSlider" parent="Center/Panel/Margin/VBox/ExtraColumns/AccessCol/AccessGrid/FovRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 9)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+max_value = 30.0
+step = 1.0
+value = 0.0
+
+[node name="FovValue" type="Label" parent="Center/Panel/Margin/VBox/ExtraColumns/AccessCol/AccessGrid/FovRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(16, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 6
+text = "0"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="InvertLabel" type="Label" parent="Center/Panel/Margin/VBox/ExtraColumns/AccessCol/AccessGrid"]
+custom_minimum_size = Vector2(52, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 6
+text = "Balik Sumbu Y"
+vertical_alignment = 1
+
+[node name="InvertCheck" type="CheckButton" parent="Center/Panel/Margin/VBox/ExtraColumns/AccessCol/AccessGrid"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 10)
+layout_mode = 2
+size_flags_horizontal = 0
+text = "Aktifkan"
+
+[node name="MotionLabel" type="Label" parent="Center/Panel/Margin/VBox/ExtraColumns/AccessCol/AccessGrid"]
+custom_minimum_size = Vector2(52, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 6
+text = "Kurangi Gerakan"
+vertical_alignment = 1
+
+[node name="MotionCheck" type="CheckButton" parent="Center/Panel/Margin/VBox/ExtraColumns/AccessCol/AccessGrid"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 10)
+layout_mode = 2
+size_flags_horizontal = 0
+text = "Aktifkan"
+
+[node name="ExtraDivider" type="VSeparator" parent="Center/Panel/Margin/VBox/ExtraColumns"]
+layout_mode = 2
+
+[node name="GeneralCol" type="VBoxContainer" parent="Center/Panel/Margin/VBox/ExtraColumns"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 4
+
+[node name="GeneralHeader" type="Label" parent="Center/Panel/Margin/VBox/ExtraColumns/GeneralCol"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.639216, 0.235294, 0.2, 1)
+theme_override_font_sizes/font_size = 6
+text = "UMUM"
+
+[node name="GeneralGrid" type="GridContainer" parent="Center/Panel/Margin/VBox/ExtraColumns/GeneralCol"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/h_separation = 5
+theme_override_constants/v_separation = 3
+columns = 2
+
+[node name="LanguageLabel" type="Label" parent="Center/Panel/Margin/VBox/ExtraColumns/GeneralCol/GeneralGrid"]
+custom_minimum_size = Vector2(52, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 6
+text = "Bahasa"
+vertical_alignment = 1
+
+[node name="LanguageOption" type="OptionButton" parent="Center/Panel/Margin/VBox/ExtraColumns/GeneralCol/GeneralGrid"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 12)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="SprintLabel" type="Label" parent="Center/Panel/Margin/VBox/ExtraColumns/GeneralCol/GeneralGrid"]
+custom_minimum_size = Vector2(52, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 6
+text = "Mode Lari"
+vertical_alignment = 1
+
+[node name="SprintOption" type="OptionButton" parent="Center/Panel/Margin/VBox/ExtraColumns/GeneralCol/GeneralGrid"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 12)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Back" type="Button" parent="Center/Panel/Margin/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 14)
+layout_mode = 2
+text = "KEMBALI"
+
+[connection signal="pressed" from="Center/Panel/Margin/VBox/Back" to="." method="_on_back_pressed"]

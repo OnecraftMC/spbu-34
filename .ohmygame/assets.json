@@ -1,0 +1,47 @@
+{
+  "version": 2,
+  "assets": {
+    "bc2f79ee-9a55-492f-bacb-d9325458f7c3": {
+      "name": "image.png",
+      "path": ".ohmygame/local/references/image.png",
+      "origin": "uploaded",
+      "purpose": "reference"
+    },
+    "056f7fc8-ca8c-42f2-91de-cd2547715ef2": {
+      "name": "image-2.png",
+      "path": ".ohmygame/local/references/image-2.png",
+      "origin": "uploaded",
+      "purpose": "reference"
+    },
+    "bc79d091-5388-4b7b-8d8c-f591ed512a98": {
+      "name": "image (2).png",
+      "path": ".ohmygame/local/references/image (2).png",
+      "origin": "uploaded",
+      "purpose": "reference"
+    },
+    "bf0134ca-0f4d-4fa9-9eb5-484f3fe1b545": {
+      "name": "image (3).png",
+      "path": ".ohmygame/local/references/image (3).png",
+      "origin": "uploaded",
+      "purpose": "reference"
+    },
+    "4b33599b-6808-4521-b199-d664c73d80f6": {
+      "name": "image (4).png",
+      "path": ".ohmygame/local/references/image (4).png",
+      "origin": "uploaded",
+      "purpose": "reference"
+    },
+    "83098fb8-85b7-4348-9195-bf4e04ce79c7": {
+      "name": "image-3.png",
+      "path": ".ohmygame/local/references/image-3.png",
+      "origin": "uploaded",
+      "purpose": "reference"
+    },
+    "b4a07821-c982-4fda-aba2-f6754ecf19de": {
+      "name": "image-4.png",
+      "path": ".ohmygame/local/references/image-4.png",
+      "origin": "uploaded",
+      "purpose": "reference"
+    }
+  }
+}

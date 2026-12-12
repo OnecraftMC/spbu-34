@@ -1,0 +1,171 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/hud.gd" id="1_hud"]
+[ext_resource type="Theme" path="res://ui/theme.tres" id="2_theme"]
+
+[node name="HUD" type="CanvasLayer"]
+script = ExtResource("1_hud")
+
+[node name="Root" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("2_theme")
+
+[node name="Crosshair" type="Control" parent="Root"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -1.0
+offset_top = -1.0
+offset_right = 1.0
+offset_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Dot" type="ColorRect" parent="Root/Crosshair"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(1, 1, 1, 0.5)
+
+[node name="StaminaPanel" type="VBoxContainer" parent="Root"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = -34.0
+offset_right = 120.0
+offset_bottom = -8.0
+grow_vertical = 0
+theme_override_constants/separation = 2
+
+[node name="StaminaLabel" type="Label" parent="Root/StaminaPanel"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.647059, 0.639216, 0.6, 1)
+theme_override_font_sizes/font_size = 6
+text = "STAMINA"
+
+[node name="StaminaBar" type="ProgressBar" parent="Root/StaminaPanel"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 4)
+layout_mode = 2
+max_value = 100.0
+value = 100.0
+show_percentage = false
+
+[node name="StaminaStatus" type="Label" parent="Root/StaminaPanel"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_colors/font_color = Color(0.870588, 0.301961, 0.243137, 1)
+theme_override_font_sizes/font_size = 6
+text = "NAFAS HABIS"
+
+[node name="BatteryPanel" type="VBoxContainer" parent="Root"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -120.0
+offset_top = -34.0
+offset_right = -8.0
+offset_bottom = -8.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_constants/separation = 2
+
+[node name="BatteryLabel" type="Label" parent="Root/BatteryPanel"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.647059, 0.639216, 0.6, 1)
+theme_override_font_sizes/font_size = 6
+text = "SENTER"
+horizontal_alignment = 2
+
+[node name="BatteryBar" type="ProgressBar" parent="Root/BatteryPanel"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 4)
+layout_mode = 2
+max_value = 100.0
+value = 100.0
+show_percentage = false
+
+[node name="BatteryStatus" type="Label" parent="Root/BatteryPanel"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_colors/font_color = Color(0.870588, 0.301961, 0.243137, 1)
+theme_override_font_sizes/font_size = 6
+text = "BATERAI HABIS"
+horizontal_alignment = 2
+
+[node name="Hint" type="Label" parent="Root"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 8.0
+offset_bottom = 18.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0.74902, 0.729412, 0.678431, 0.7)
+theme_override_font_sizes/font_size = 6
+text = "WASD GERAK · SHIFT LARI · F SENTER · E AMBIL · TAB TAS · ESC JEDA"
+horizontal_alignment = 1
+
+[node name="InteractPrompt" type="Label" parent="Root"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -110.0
+offset_top = -46.0
+offset_right = 110.0
+offset_bottom = -34.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.941176, 0.87451, 0.654902, 1)
+theme_override_colors/font_outline_color = Color(0.0392157, 0.0392157, 0.0431373, 1)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 7
+horizontal_alignment = 1
+
+[node name="Toast" type="Label" parent="Root"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -120.0
+offset_top = -60.0
+offset_right = 120.0
+offset_bottom = -48.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.788235, 0.760784, 0.603922, 1)
+theme_override_colors/font_outline_color = Color(0.0392157, 0.0392157, 0.0431373, 1)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 6
+horizontal_alignment = 1
