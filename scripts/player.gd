@@ -118,7 +118,9 @@ func _unhandled_input(event: InputEvent) -> void:
 		if motion.length() > 180.0:
 			return
 		var sensitivity := BASE_SENSITIVITY * Settings.mouse_sensitivity
-		var look_y := -motion.y if not Settings.invert_y else motion.y
+		# motion.y negatif = mouse ke atas. Head harus menoleh ke atas (rotation.x positif),
+		# jadi tanda look_y dibalik agar arah natural benar saat "Balik Sumbu Y" mati.
+		var look_y := motion.y if not Settings.invert_y else -motion.y
 		rotate_y(-motion.x * sensitivity)
 		_pitch = clampf(_pitch - look_y * sensitivity, deg_to_rad(-88.0), deg_to_rad(88.0))
 		head.rotation.x = _pitch
