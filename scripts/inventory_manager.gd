@@ -6,6 +6,9 @@ extends Node
 signal changed
 signal item_added(id: StringName, quantity: int)
 
+const ItemData = preload("res://scripts/item_data.gd")
+const ItemDB = preload("res://scripts/item_db.gd")
+
 const SLOT_COUNT := 30
 
 var slots: Array = []

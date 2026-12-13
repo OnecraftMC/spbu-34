@@ -5,6 +5,9 @@ class_name ItemDB
 
 static var _items: Dictionary = {}
 
+const ItemData = preload("res://scripts/item_data.gd")
+const IconFactory = preload("res://scripts/icon_factory.gd")
+
 
 static func get_item(id: StringName) -> ItemData:
 	_ensure()

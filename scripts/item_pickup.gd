@@ -8,6 +8,10 @@ extends Area3D
 ## Item yang baru dibuang tidak bisa langsung diambil lagi selama durasi ini.
 @export var pickup_delay := 0.0
 
+const ItemData = preload("res://scripts/item_data.gd")
+const ItemDB = preload("res://scripts/item_db.gd")
+const ItemModelFactory = preload("res://scripts/item_model_factory.gd")
+
 var _player: Node3D = null
 var _visual: Node3D = null
 var _time := 0.0

@@ -14,6 +14,10 @@ const PICKUP_SCENE := preload("res://scenes/item_pickup.tscn")
 const DROP_DISTANCE := 1.15
 const DROP_PICKUP_DELAY := 1.2
 
+const ItemData = preload("res://scripts/item_data.gd")
+const ItemDB = preload("res://scripts/item_db.gd")
+const ItemModelFactory = preload("res://scripts/item_model_factory.gd")
+
 @onready var panel: PanelContainer = %Panel
 @onready var grid: GridContainer = %Grid
 @onready var capacity: Label = %Capacity
